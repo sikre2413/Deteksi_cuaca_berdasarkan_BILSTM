@@ -1,0 +1,13 @@
+{
+  "ensemble_folds": [
+    8,
+    9,
+    10
+  ],
+  "accuracy": 0.5092105263157894,
+  "off_by_one_accuracy": 0.9296052631578947,
+  "balanced_accuracy": 0.30480835385943367,
+  "macro_f1": 0.30090113407789804,
+  "weighted_f1": 0.4904777602035106,
+  "baseline_majority_accuracy": 0.48782894736842103
+}

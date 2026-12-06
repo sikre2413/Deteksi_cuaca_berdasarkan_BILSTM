@@ -1,0 +1,108 @@
+====================================================================== 
+A. RINGKASAN DATASET
+ ======================================================================
+Jumlah baris x kolom : (30740, 9)
+Kolom               : ['location_id', 'time', 'weather_code', 'temperature', 'rain_sum', 'cloud_cover', 'humidity', 'surface_pressure', 'wind_speed']
+Rentang waktu        : 2010-01-01 s.d. 2026-10-31
+Jumlah lokasi        : 5
+
+Baris per lokasi:
+ location_id
+0    6148
+1    6148
+2    6148
+3    6148
+4    6148
+
+====================================================================== 
+B. MISSING VALUES
+ ======================================================================
+                  jumlah_null  persen
+location_id                 0     0.0
+time                        0     0.0
+weather_code                0     0.0
+temperature                 0     0.0
+rain_sum                    0     0.0
+cloud_cover                 0     0.0
+humidity                    0     0.0
+surface_pressure            0     0.0
+wind_speed                  0     0.0
+
+====================================================================== 
+C. DUPLIKAT
+ ======================================================================
+Baris duplikat penuh                  : 0
+Duplikat kunci (location_id + time)   : 0
+
+====================================================================== 
+D. NOISE / ANOMALI
+ ======================================================================
+D1. Nilai di luar batas fisik:
+    humidity           rentang valid [0, 100] -> melanggar: 0
+    temperature        rentang valid [10, 40] -> melanggar: 0
+    rain_sum           rentang valid [0, 500] -> melanggar: 0
+    wind_speed         rentang valid [0, 45] -> melanggar: 0
+    cloud_cover        rentang valid [0, 100] -> melanggar: 0
+    surface_pressure   rentang valid [900, 1050] -> melanggar: 0
+    weather_code tidak dikenali (di luar pemetaan): 0
+
+D2. Outlier statistik (3 x IQR, per lokasi) - hanya dilaporkan, tidak dihapus
+    temperature        outlier: 23
+    rain_sum           outlier: 357
+    humidity           outlier: 5
+    wind_speed         outlier: 134
+    cloud_cover        outlier: 0
+    surface_pressure   outlier: 0
+
+D3. Inkonsistensi: kode hujan tapi rain_sum=0 -> 0; rain_sum>0 tapi kode non-hujan -> 0
+D4. Baris dengan kelembapan 'macet' >=7 hari beruntun: 7
+
+D5. Celah tanggal (hari yang hilang) per lokasi:
+    location_id=0: hari hilang = 0
+    location_id=1: hari hilang = 0
+    location_id=2: hari hilang = 0
+    location_id=3: hari hilang = 0
+    location_id=4: hari hilang = 0
+
+====================================================================== 
+E. PROSES PEMBERSIHAN
+ ======================================================================
+E1. Hapus duplikat & baris tanpa kunci : 0 baris dibuang
+E3/E4. Baris dibuang setelah imputasi    : 0
+
+Baris awal 30740 -> baris bersih 30740
+
+Sisa missing value setelah pembersihan:
+ time                     0
+location_id              0
+weather_code             0
+temperature              0
+rain_sum                 0
+cloud_cover              0
+humidity                 0
+surface_pressure         0
+wind_speed               0
+weather_class            0
+weather_label            0
+doy_sin                  0
+doy_cos                  0
+humidity_diff            0
+wind_speed_diff          0
+temperature_diff         0
+cloud_cover_diff         0
+surface_pressure_diff    0
+dew_spread               0
+cloud_humidity_idx       0
+latitude                 0
+longitude                0
+elevation                0
+city                     0
+
+Distribusi kategori cuaca:
+ weather_label
+Cerah              331
+Cerah Berawan      549
+Berawan           4597
+Hujan Ringan     14292
+Hujan Sedang      9536
+Hujan Lebat       1435
